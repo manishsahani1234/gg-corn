@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Popcorn Menu Cart</title>
+<meta name="claude:search" content="A popcorn shop menu and cart in Hinglish with a glassmorphism look. Visitors tap flavours to tick them into the cart, pick a size and quantity, and send the order as a WhatsApp message.">
+<style>
+:root{--ink:#fff;--soft:#ffffffbf;--glass:#ffffff1c;--line:#ffffff40;--gold:#ffd25a;--wa:#1faa55;--g:clamp(10px,2.5vw,18px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;background:#2a1248;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 10%,#ff7a59 0,transparent 38%),radial-gradient(circle at 90% 22%,#d7399b 0,transparent 42%),radial-gradient(circle at 25% 85%,#2f7bd9 0,transparent 45%),radial-gradient(circle at 85% 90%,#f2a51f 0,transparent 38%),#2a1248}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 8px 32px #0003}
+.wrap{max-width:980px;margin:0 auto;padding-inline:var(--g)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{margin-top:calc(var(--g) + env(safe-area-inset-top));border-radius:20px;padding:var(--g);text-align:center}
+header h1{font-size:clamp(22px,5vw,32px);letter-spacing:-.5px}
+header p{color:var(--soft)}
+nav{position:sticky;top:env(safe-area-inset-top);z-index:5;padding-block:var(--g)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;border-radius:40px;scrollbar-width:none}
+.tabs button{flex:none;padding:8px 16px;border-radius:30px}
+.tabs button[aria-pressed=true]{background:#fff;color:#2a1248;font-weight:700}
+</style>
+<div class="wrap"><header class="glass"><h1 id="shop">🍿 Popcorn Corner</h1><p>Tap karo, add karo · <small>Sample rates</small></p></header></div>
+<nav class="wrap"><div class="tabs glass" id="tabs"></div></nav>
+
+<style>
+@media (min-width:700px){#menu{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}.tabs{justify-content:center}}
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(135px,100%),1fr));gap:var(--g)}
+.card{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,background .15s}
+.card.on{background:#ffffff38;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 8px 32px #0004}
+.pick{position:relative;padding:var(--g) 8px 10px;text-align:center;flex:1;width:100%}
+.pick:active{transform:scale(.96)}
+.tick{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:9px;border:2px solid #fff;display:grid;place-items:center;font-weight:900;color:transparent}
+.on .tick{background:var(--gold);border-color:var(--gold);color:#2a1248}
+.art{font-size:34px;width:64px;height:64px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.pick b{display:block;font-size:14px;line-height:1.25}
+.pick small{display:block;color:var(--soft);line-height:1.3;margin-top:3px}
+.opts{display:flex;gap:6px;padding:0 8px 8px}
+.opts button{flex:1;white-space:nowrap;min-height:38px;border:1px solid var(--line);border-radius:12px;padding:6px 1px;font-size:12px}
+.opts button[aria-pressed=true]{background:#ffffffe6;color:#2a1248;font-weight:700}
+.qty{display:flex;justify-content:space-between;align-items:center;margin:0 8px 8px;background:#0003;border-radius:14px;padding:4px}
+.qty button{width:36px;height:34px;border-radius:10px;background:#ffffff2b;font-size:20px}
+</style>
+<main class="wrap"><div id="menu"></div></main>
+
+<style>
+#bar{position:fixed;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom));max-width:620px;margin:auto;border-radius:22px;padding:10px 10px 10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;background:#2a1248b3}
+#bar b{display:block;font-size:20px}
+.go{background:var(--gold);color:#2a1248;font-weight:800;border-radius:15px;padding:13px 20px}
+.go:disabled{opacity:.45}
+#sheet{position:fixed;inset:0;z-index:20;background:#12052499;display:none;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+.panel{width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:var(--g) var(--g) calc(var(--g) + env(safe-area-inset-bottom));background:#3b1d5ee0}
+@media (min-width:700px){#sheet{align-items:center}.panel{border-radius:24px!important}}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1}
+.row button{width:30px;height:30px;border-radius:9px;background:#ffffff2b}
+.panel input,.panel textarea,.panel select{width:100%;margin-top:10px;padding:12px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:#ffffff1a}
+.panel option{color:#000}
+.panel ::placeholder{color:var(--soft)}
+.send{display:block;text-align:center;margin-top:12px;background:var(--wa);border-radius:15px;padding:15px;font-weight:800;color:#fff;text-decoration:none}
+.sub{width:100%;margin-top:8px;padding:10px;text-decoration:underline;color:var(--soft)}
+.locbtn{width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--gold);color:var(--gold);font-weight:700}
+#err{color:var(--gold);margin-top:8px;min-height:1.4em}
+</style>
+<div id="bar" class="glass"><div><span id="count">0 item</span><b id="total">₹0</b></div><button class="go" id="open" disabled>Cart →</button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Aapka cart"><div class="panel glass">
+  <div class="head"><h2>🛒 Cart</h2><button id="close" aria-label="Band karo" style="font-size:24px">✕</button></div>
+  <div id="lines"></div>
+  <input id="name" placeholder="Naam" autocomplete="name">
+  <select id="type" aria-label="Order kaise chahiye"><option>Takeaway</option><option>Dine-in</option><option>Home delivery</option></select>
+  <div id="delivery" hidden>
+    <textarea id="addr" rows="2" placeholder="Address / landmark" aria-label="Address"></textarea>
+    <button class="locbtn" id="gps">📍 Meri location lo</button>
+    <input id="loc" placeholder="Ya Google Maps link paste karo" aria-label="Location link">
+  </div>
+  <textarea id="note" rows="2" placeholder="Note (optional)"></textarea>
+  <div id="err" role="alert"></div>
+  <a class="send" id="send" target="_blank" rel="noopener">WhatsApp Order</a>
+  <button class="sub" id="copy">Order copy</button>
+  <button class="sub" id="clear">Clear</button>
+</div></div>
+
+<script>
+/* ===== APNI DETAILS YAHAN BADLO ===== */
+const SHOP = "Popcorn Corner";
+const WHATSAPP = "916201777267"; // country code ke saath, jaise "91XXXXXXXXXX"
+// [id, category, emoji, rang, naam, detail, Regular ₹, Large ₹]
+const ITEMS = [
+ ["salt","Classic","🍿","#f5c04a","Classic Salted","Halka namak, crispy",60,100],
+ ["butter","Classic","🧈","#ffd95e","Butter Popcorn","Extra buttery",80,130],
+ ["masala","Spicy","🌶️","#ef5a3c","Masala Magic","Desi chatpata",80,130],
+ ["peri","Spicy","🔥","#ff7b2e","Peri Peri","Teekha tadka",90,150],
+ ["cheese","Cheese","🧀","#ffb52e","Cheese Burst","Cheesy loaded",100,170],
+ ["jalap","Cheese","🫑","#6fbf4a","Cheese Jalapeño","Cheese + mirchi",120,190],
+ ["caramel","Sweet","🍯","#d98a2b","Caramel Crunch","Meetha aur kurkura",110,180],
+ ["choco","Sweet","🍫","#8a5236","Chocolate","Chocolate coated",120,200],
+ ["combo1","Combo","🥤","#4aa3e8","Movie Combo","Popcorn + cold drink",150,220],
+ ["combo2","Combo","🎉","#c45ad9","Party Bucket","3 flavour mix",250,399]
+];
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+let state = {cart:{}, size:{}, cat:"Sab", name:"", type:"Takeaway", addr:"", loc:"", note:""};
+const item = id => ITEMS.find(i => i[0] === id);
+const price = (i,s) => s === "L" ? i[7] : i[6];
+const label = s => s === "L" ? "Large" : "Regular";
+
+function lines(){
+  return Object.entries(state.cart).map(([k,q]) => { const [id,s] = k.split("|"); const i = item(id); return i && {k,i,s,q,amt:price(i,s)*q}; }).filter(Boolean);
+}
+function message(){
+  const l = lines();
+  let m = `🍿 *Naya Order - ${SHOP}*\n\n`;
+  l.forEach((x,n) => m += `${n+1}. ${x.i[4]} (${label(x.s)}) x ${x.q} = ₹${x.amt}\n`);
+  m += `\n*Total: ₹${l.reduce((a,x) => a+x.amt, 0)}*\n\nNaam: ${state.name.trim()}\nOrder: ${state.type}`;
+  if (state.type === "Home delivery") {
+    if (state.addr.trim()) m += `\nAddress: ${state.addr.trim()}`;
+    if (state.loc.trim()) m += `\nLocation: ${state.loc.trim()}`;
+  }
+  if (state.note.trim()) m += `\nNote: ${state.note.trim()}`;
+  return m;
+}
+function add(k,d){
+  const q = (state.cart[k] || 0) + d;
+  if (q > 0) state.cart[k] = Math.min(q,50); else delete state.cart[k];
+  render();
+}
+function render(){
+  const cats = ["Sab", ...new Set(ITEMS.map(i => i[1]))];
+  $("tabs").innerHTML = cats.map(c => `<button data-cat="${c}" aria-pressed="${c===state.cat}">${c}</button>`).join("");
+  $("menu").innerHTML = ITEMS.filter(i => state.cat==="Sab" || i[1]===state.cat).map(i => {
+    const [id,,emo,col,nm] = i, s = state.size[id] || "R", k = id+"|"+s, q = state.cart[k] || 0;
+    return `<article class="card glass ${q?"on":""}">
+      <button class="pick" data-toggle="${k}" aria-pressed="${!!q}" id="p-${id}"><span class="tick">✓</span><span class="art" style="background:${col}66">${emo}</span><b>${nm}</b></button>
+      <div class="opts">${["R","L"].map(z => `<button data-size="${id}|${z}" aria-pressed="${z===s}">${z} ₹${price(i,z)}</button>`).join("")}</div>
+      ${q ? `<div class="qty"><button data-add="${k}" data-d="-1" aria-label="${nm} kam karo">−</button><b>${q}</b><button data-add="${k}" data-d="1" aria-label="${nm} badhao">+</button></div>` : ""}
+    </article>`;
+  }).join("");
+  const l = lines(), n = l.reduce((a,x) => a+x.q, 0), t = l.reduce((a,x) => a+x.amt, 0);
+  $("count").textContent = n + " item" + (n>1?"s":"");
+  $("total").textContent = "₹" + t;
+  $("open").disabled = !n;
+  $("lines").innerHTML = l.map(x => `<div class="row"><span>${x.i[2]} <b>${x.i[4]}</b><br><small>${label(x.s)} · ₹${x.amt}</small></span><button data-add="${x.k}" data-d="-1" aria-label="Kam karo">−</button><b>${x.q}</b><button data-add="${x.k}" data-d="1" aria-label="Badhao">+</button></div>`).join("") || "<p>Cart khali 🍿</p>";
+  sync();
+}
+function sync(){
+  $("delivery").hidden = state.type !== "Home delivery";
+  $("send").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
+  try { localStorage.setItem("popcorn-cart", JSON.stringify(state)); } catch(e){}
+}
+function problem(){
+  if (!lines().length) return "Pehle cart mein kuch add karo.";
+  if (!state.name.trim()) return "Apna naam likho.";
+  if (state.type === "Home delivery" && !state.addr.trim() && !state.loc.trim()) return "Address ya location do.";
+  return "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.cat) { state.cat = d.cat; render(); }
+  else if (d.toggle) { if (state.cart[d.toggle]) delete state.cart[d.toggle]; else state.cart[d.toggle] = 1; render(); $("p-"+d.toggle.split("|")[0]).focus({preventScroll:true}); }
+  else if (d.size) {
+    const [id,z] = d.size.split("|"), old = id+"|"+(state.size[id]||"R"), q = state.cart[old];
+    state.size[id] = z;
+    if (q && old !== d.size) { state.cart[d.size] = (state.cart[d.size]||0) + q; delete state.cart[old]; }
+    render();
+  }
+  else if (d.add) add(d.add, +d.d);
+});
+$("open").onclick = () => { $("sheet").classList.add("open"); $("close").focus(); };
+const shut = () => { $("sheet").classList.remove("open"); $("err").textContent = ""; };
+$("close").onclick = shut;
+$("sheet").onclick = e => { if (e.target === $("sheet")) shut(); };
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+["name","type","addr","loc","note"].forEach(f => $(f).addEventListener("input", () => { state[f] = $(f).value; $("err").textContent = ""; sync(); }));
+$("send").onclick = e => { const p = problem(); $("err").textContent = p; if (p) e.preventDefault(); };
+$("copy").onclick = async () => {
+  const p = problem(); if (p) { $("err").textContent = p; return; }
+  try { await navigator.clipboard.writeText(message()); $("err").textContent = "Order copy ho gaya. WhatsApp mein paste karo."; }
+  catch(e) { $("note").value = message(); $("err").textContent = "Note box se text select karke copy karo."; }
+};
+$("gps").onclick = () => {
+  const fail = () => { $("err").textContent = "Location nahi mili. Address likho ya Maps link paste karo."; };
+  if (!navigator.geolocation) return fail();
+  $("err").textContent = "Location le rahe hain…";
+  navigator.geolocation.getCurrentPosition(p => {
+    state.loc = `https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;
+    $("loc").value = state.loc; $("err").textContent = "Location add ho gayi ✓"; sync();
+  }, fail, {enableHighAccuracy:true, timeout:10000});
+};
+$("clear").onclick = () => { state.cart = {}; render(); };
+
+function start(saved){
+  try { saved = (saved && saved.cart) ? saved : JSON.parse(localStorage.getItem("popcorn-cart")); } catch(e){}
+  if (saved && saved.cart) state = {...state, ...saved};
+  ["name","type","addr","loc","note"].forEach(f => $(f).value = state[f]);
+  $("shop").textContent = "🍿 " + SHOP;
+  render();
+}
+window.claude?.hot?.snapshot(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
